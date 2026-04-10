@@ -1,0 +1,37 @@
+mode: sweep
+base_case:
+  case_id: naca0012_sweep
+  geometry:
+    kind: naca4
+    naca_code: "0012"
+    chord_cells: 30
+    points: 300
+    center_x_fraction: 0.3333
+    center_y_fraction: 0.5
+    angle_offset_deg: 0.0
+  flow:
+    reynolds_number: 100000
+    inlet_velocity: 0.05
+    angle_of_attack_deg: 0.0
+    rho0: 1.0
+  domain:
+    nx: 360
+    ny: 120
+  runtime:
+    max_steps: 12000
+    warmup_steps: 0
+    report_interval: 200
+    convergence_window: 10
+    convergence_rtol: 0.03
+    min_steps_before_converged: 3000
+    hard_ram_limit_gb: 4.0
+    hard_runtime_seconds: 0
+    output_root: results
+  numerical:
+    method: CUMULANT
+    stencil: D2Q9
+    compressible: true
+    kernel_type: stream_pull_collide
+sweep:
+  parameters:
+    flow.angle_of_attack_deg: [-2.0, 0.0, 2.0, 4.0, 6.0]

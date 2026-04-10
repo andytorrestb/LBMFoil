@@ -1,0 +1,38 @@
+mode: single
+case:
+  case_id: naca0012_re100k_aoa4
+  geometry:
+    kind: naca4
+    naca_code: "0012"
+    chord_cells: 30
+    points: 300
+    center_x_fraction: 0.3333
+    center_y_fraction: 0.5
+    angle_offset_deg: 0.0
+  flow:
+    reynolds_number: 100000
+    inlet_velocity: 0.05
+    angle_of_attack_deg: 4.0
+    rho0: 1.0
+  domain:
+    nx: 360
+    ny: 120
+  runtime:
+    max_steps: 20000
+    warmup_steps: 0
+    report_interval: 200
+    convergence_window: 12
+    convergence_rtol: 0.02
+    min_steps_before_converged: 4000
+    hard_ram_limit_gb: 4.0
+    hard_runtime_seconds: 0
+    output_root: results
+    export_flow_animation_mp4: true
+    animation_sample_interval: 200
+    animation_max_frames: 300
+    animation_fps: 10
+  numerical:
+    method: CUMULANT
+    stencil: D2Q9
+    compressible: true
+    kernel_type: stream_pull_collide

@@ -1,0 +1,9 @@
+pystencils
+lbmpy
+matplotlib
+ipython
+ipywidgets
+numpy
+PySide6
+PyYAML
+pytest
